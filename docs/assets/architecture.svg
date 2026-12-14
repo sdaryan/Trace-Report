@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+<title id="title">Trace Report | local processing and optional analysis</title>
+<desc id="desc">Two workbooks enter a validation gate. Invalid units stop processing. Valid groups create a local report. A separate tool can share just two counts with selected providers after consent.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#58dfca"/></marker></defs>
+<rect width="960" height="390" rx="20" fill="#0c2036"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#e5f5ff">
+<text x="30" y="40" font-size="20" font-weight="bold">01   /   DETERMINISTIC REPORT</text>
+<text x="930" y="40" text-anchor="end" fill="#58dfca">Local · No model required</text>
+<g stroke="#58dfca" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M200 121h46"/><path d="M435 121h42"/><path d="M678 121h42"/><path d="M340 176v28"/><path d="M828 176v92" stroke-dasharray="6 6"/><path d="M727 310h-45"/><path d="M476 310h-44"/><path d="M251 310h-45"/></g>
+<g rx="12" fill="#163c58" stroke="#39728b"><rect x="30" y="67" width="170" height="108" rx="12"/><rect x="249" y="67" width="186" height="108" rx="12"/><rect x="480" y="67" width="198" height="108" rx="12"/><rect x="723" y="67" width="207" height="108" rx="12"/></g>
+<g text-anchor="middle"><g font-weight="bold" fill="#58dfca"><text x="115" y="97">01 / Read</text><text x="342" y="97">02 / Validate</text><text x="579" y="97">03 / Aggregate</text><text x="826" y="97">04 / Save XLSX</text></g>
+<text x="115" y="128">raw.xlsx</text><text x="115" y="152">list.xlsx</text><text x="342" y="128">Schema · Units</text><text x="342" y="152">Work centers</text><text x="579" y="128">Decimal totals</text><text x="579" y="152">Lot-to-lot routes</text><text x="826" y="128">4 Persian sheets</text><text x="826" y="152">B2 reverse search</text><text x="342" y="225" fill="#ffae99">Invalid units → stop file</text>
+<g fill="#ffc778"><text x="828" y="295">Optional reader</text><text x="828" y="320">Two counts only</text><text x="580" y="295">Offline / local</text><text x="580" y="320">or cloud opt-in</text><text x="342" y="295">Provider adapter</text><text x="342" y="320">No write-back</text><text x="115" y="295">Plain text</text><text x="115" y="320">Human review</text></g></g>
+<text x="30" y="366" fill="#ffc778" font-size="15">02   /   OPTIONAL ANALYSIS     ·     Ollama / HF local     ·     OpenAI / Claude / HF hosted</text></g></svg>

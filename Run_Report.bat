@@ -2,31 +2,25 @@
 setlocal DisableDelayedExpansion
 chcp 65001 >nul
 title Trace_Report - Siavash Darian
-pushd "%~dp0" || exit /b 1
 set "PYTHONUTF8=1"
-if exist ".venv\Scripts\python.exe" goto deps
-echo Preparing the project environment...
-where py >nul 2>&1
-if errorlevel 1 goto fallback
-py -3 -m venv .venv
-if not errorlevel 1 goto deps
-:fallback
-python -m venv .venv
-if errorlevel 1 goto fail
-:deps
-".venv\Scripts\python.exe" -c "import openpyxl, pyfiglet, colorama" >nul 2>&1
-if not errorlevel 1 goto run
-echo Installing project dependencies...
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
-if errorlevel 1 goto fail
-:run
-".venv\Scripts\python.exe" trace_report.py %1
+set "PY=py -3"
+where py >nul 2>&1 || set "PY=python"
+if exist "%~dp0.venv\Scripts\python.exe" set PY="%~dp0.venv\Scripts\python.exe"
+%PY% -c "import sys; sys.exit(sys.version_info < (3,11))" >nul 2>&1
+if errorlevel 1 goto missing
+%PY% -c "import openpyxl" >nul 2>&1
+if errorlevel 1 goto deps
+%PY% "%~dp0trace_report.py" %*
 set "rc=%errorlevel%"
 goto done
-:fail
-echo Setup failed. Install Python 3.10 or newer and check your internet connection.
+:missing
+echo Install Python 3.11 or newer and add it to PATH.
+set "rc=1"
+goto done
+:deps
+echo Missing openpyxl. Run this command once:
+echo %PY% -m pip install -r "%~dp0requirements.txt"
 set "rc=1"
 :done
-popd
 pause
 exit /b %rc%

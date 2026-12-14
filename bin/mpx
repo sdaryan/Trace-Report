@@ -1,0 +1,5 @@
+#!/bin/sh
+# Project-only compatibility shim; never resolve arbitrary package names.
+[ "$1" = trace-report-xlsx ] || { echo 'usage: mpx trace-report-xlsx [args]' >&2; exit 2; }
+shift
+exec node "$(dirname "$0")/trace-report.cjs" "$@"

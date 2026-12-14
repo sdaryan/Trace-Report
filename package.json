@@ -1,0 +1,33 @@
+{
+  "name": "trace-report-xlsx",
+  "version": "1.0.0",
+  "description": "Local Persian material and lot traceability reports for Excel",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "trace-report-xlsx": "bin/trace-report.cjs"
+  },
+  "files": [
+    "bin/trace-report.cjs",
+    "trace_report.py",
+    "public_layout.py",
+    "requirements.txt",
+    "LICENSE-MIT",
+    "ai_plugins/*.py",
+    "docs/i18n/README.*.md",
+    "docs/assets/*.svg",
+    "docs/assets/*.gif",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "RELEASE.md",
+    "CHANGELOG.md",
+    ".env.example"
+  ],
+  "scripts": {
+    "test": "node bin/trace-report.cjs --help",
+    "start": "node bin/trace-report.cjs"
+  }
+}

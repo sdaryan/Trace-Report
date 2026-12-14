@@ -1,24 +1,48 @@
-"""Build the downloadable source bundle using an explicit public file list."""
-import hashlib
-import re
-import sys
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from hashlib import sha256
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ('README.md', 'LICENSE', 'PROJECT_SUMMARY.md', 'trace_report.py', 'template.xlsx', 'Run_Report.bat',
-         'requirements.txt', 'docs/RELEASE.md', 'docs/images/workflow.svg',
-         'tests/test_report.py', 'scripts/build_release.py')
+DIST = ROOT/'dist'
+FILES = ('trace_report.py','public_layout.py','requirements.txt','LICENSE','LICENSE-MIT',
+         'Run_Report.bat','QUICKSTART.md','ai_plugins/__init__.py','ai_plugins/example_plugin.py')
 
-if __name__ == '__main__':
-    if len(sys.argv) != 2 or not re.fullmatch(r'v\d+\.\d+\.\d+(?:-rc\.\d+)?', sys.argv[1]):
-        sys.exit('Usage: python scripts/build_release.py vX.Y.Z (or vX.Y.Z-rc.N)')
-    name = 'Trace_Report-' + sys.argv[1]
-    out = ROOT / 'dist' / (name + '.zip')
-    out.parent.mkdir(exist_ok=True)
-    with ZipFile(out, 'w', ZIP_DEFLATED) as z:
-        for filename in FILES:
-            z.write(ROOT / filename, name + '/' + filename)
-    digest = hashlib.sha256(out.read_bytes()).hexdigest()
-    out.with_suffix('.zip.sha256').write_text(f'{digest}  {out.name}\n', encoding='ascii')
-    print(out.name, digest)
+
+def build():
+    DIST.mkdir(exist_ok=True)
+    if DIST.is_symlink():
+        raise ValueError('Unexpected output link')
+    checks = []
+    for label, extra in [('Portable',()), ('Setup',('install_runtime.py',))]:
+        name = f'Trace-Report-1.0.0-{label}.zip'
+        path = DIST/name
+        expected = {}
+        for relative in FILES+extra:
+            src = ROOT/relative
+            if src.resolve()!=src or not src.is_file():
+                raise ValueError(relative)
+            data = src.read_bytes().replace(b'\r\n',b'\n')
+            if relative.endswith('.bat'):
+                data = data.replace(b'\n',b'\r\n')
+            expected[relative] = data
+        if path.is_symlink():
+            raise ValueError('Unexpected archive link')
+        with ZipFile(path,'w') as archive:
+            for key,data in expected.items():
+                info = ZipInfo(key)
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info,data,compress_type=ZIP_DEFLATED,compresslevel=9)
+        with ZipFile(path) as archive:
+            if archive.namelist()!=list(expected) or any(archive.read(k)!=v for k,v in expected.items()):
+                raise ValueError('Invalid package')
+        checks.append(f'{sha256(path.read_bytes()).hexdigest()}  {name}')
+    manifest = DIST/'SHA256SUMS'
+    if manifest.is_symlink():
+        raise ValueError('Unexpected manifest link')
+    manifest.write_text('\n'.join(checks)+'\n',encoding='ascii',newline='\n')
+    print(*checks,sep='\n')
+
+
+if __name__=='__main__':
+    build()
